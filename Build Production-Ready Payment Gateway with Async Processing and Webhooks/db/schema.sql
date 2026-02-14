@@ -1,0 +1,23 @@
+
+CREATE TABLE IF NOT EXISTS refunds (
+  id SERIAL PRIMARY KEY,
+  payment_id TEXT,
+  amount INTEGER,
+  status TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS webhook_logs (
+  id SERIAL PRIMARY KEY,
+  url TEXT,
+  payload JSONB,
+  status TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS idempotency_keys (
+  id SERIAL PRIMARY KEY,
+  idempotency_key TEXT UNIQUE,
+  response JSONB,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

@@ -1,0 +1,13 @@
+
+setup:
+  - cp .env.example .env
+
+start:
+  - docker-compose up --build -d
+
+verify:
+  - curl http://localhost:8000/health
+  - curl http://localhost:8000/jobs/status
+
+shutdown:
+  - docker-compose down
